@@ -1,37 +1,28 @@
 import './App.css'
-
-import { createBrowserRouter, RouterProvider } from "react-router-dom"
-
-import Home from './Pages/Home';
+import { createBrowserRouter, RouterProvider, Outlet } from "react-router-dom"
+import Home from './pages/Home';
 import Navbar from './pages/componant/layout/navbar';
 
 function App() {
-  
-let x= createBrowserRouter(
-[
-  { path: '', element: <Navbar />, children:[
-    {index: true ,element: 
-      <Home/>
-
+  const router = createBrowserRouter([
+    {
+      path: '/',
+      element: (
+        <div className="min-h-screen w-full">
+          <Navbar />
+          <Outlet />
+        </div>
+      ),
+      children: [
+        {
+          index: true,
+          element: <Home />
+        }
+      ]
     }
+  ]);
 
-  ]}
-]
- )
-
-  return (
-    
-
-
-
-  <RouterProvider router={x}>
-
- </RouterProvider>
-
-
-
-
-  )
+  return <RouterProvider router={router} />;
 }
 
-export default App
+export default App;
