@@ -1,16 +1,36 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
 
+import { createBrowserRouter, RouterProvider } from "react-router-dom"
+
+import Home from './Pages/Home';
+import Navbar from './pages/componant/layout/navbar';
+
 function App() {
-  const [count, setCount] = useState(0)
+  
+let x= createBrowserRouter(
+[
+  { path: '', element: <Navbar />, children:[
+    {index: true ,element: 
+      <Home/>
+
+    }
+
+  ]}
+]
+ )
 
   return (
-     <div className="text-3xl font-bold text-blue-600">
-      Tailwind v4 is working!
-    </div>
     
+
+
+
+  <RouterProvider router={x}>
+
+ </RouterProvider>
+
+
+
+
   )
 }
 
