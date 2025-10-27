@@ -1,28 +1,45 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 
 
 function Navbar() {
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 0) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-gray-500 ">
-      <div className="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between">
+    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      isScrolled ? 'bg-transparent' : 'bg-gray-400 backdrop-blur-sm'
+    }`}>
+      <div className="max-w-7xl  px-4 py-2 flex items-center justify-between">
         <div className="flex items-center space-x-2">
       
           <img src="../../../public/imgs/image-removebg-preview.png" alt="" 
-            className="rounded-full w-24 h-24 start-0"/>
+            className="rounded-full pl-10 w-40 h-22 start-0"/>
         
         </div>
 
-        <div className="hidden sm:flex gap-6">
-       <NavLink  to="/" className="text-white decoration-none font-medium hover:text-pink-200 transition-colors duration-300">
-        home
-       </NavLink>
-       <NavLink  to="/nooo" className="text-white font-medium hover:text-pink-200 transition-colors duration-300">
-        noo
-       </NavLink>
-       <NavLink  to="/hii" className="text-white font-medium hover:text-pink-200 transition-colors duration-300">
-        hii
-       </NavLink>
+        <div className="hidden sm:flex no-underline gap-6">
+          <NavLink to="/" className="text-white no-underline font-medium hover:text-pink-200 transition-colors duration-300">
+            home
+          </NavLink>
+          <NavLink to="/nooo" className="text-white no-underline font-medium hover:text-pink-200 transition-colors duration-300">
+            noo
+          </NavLink>
+          <NavLink to="/hii" className="text-white no-underline font-medium hover:text-pink-200 transition-colors duration-300">
+            hii
+          </NavLink>
         </div>
 
         <div className="sm:hidden">
