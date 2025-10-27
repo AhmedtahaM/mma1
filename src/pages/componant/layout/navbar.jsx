@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
-
+import logo from '../../../assets/imgs2/logo.png';
 
 function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -25,8 +25,11 @@ function Navbar() {
       <div className="max-w-7xl  px-4 py-2 flex items-center justify-between">
         <div className="flex items-center space-x-2">
       
-          <img src="../../../public/imgs/image-removebg-preview.png" alt="" 
-            className="rounded-full pl-10 w-40 h-22 start-0"/>
+           <img 
+            src={logo}
+            alt="Logo"
+            className="pl-20  start-0 w-50 h-25 " 
+          />
         
         </div>
 
