@@ -3,11 +3,12 @@ import img1 from '../assets/imgs2/cover1.jpg';
 import img2 from '../assets/imgs2/cover2.jpg';
 import img3 from '../assets/imgs2/cover3.jpg';
 import img4 from '../assets/imgs2/cover4.jpg';
+import img5 from '../assets/imgs2/cover5.jpg';
 
 const Home = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
-  
-  const carouselImages = [img1, img2, img3, img4];
+
+  const carouselImages = [img5, img2, img3, img4, img1];
 
   useEffect(() => {
     const timer = setInterval(() => {
