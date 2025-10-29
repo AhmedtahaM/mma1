@@ -24,18 +24,11 @@ function Navbar() {
     };
   }, []);
 
-  // lock body scroll when mobile menu open
+  // Lock body scroll when mobile menu is open
   useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    document.body.style.overflow = mobileOpen ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
   }, [mobileOpen]);
-
-  const linkClass = ({ isActive }) =>
-    `no-underline block px-2 py-2 ${isActive ? 'text-pink-200' : 'text-white'} hover:text-pink-200 transition-colors`;
 
   const handleLogout = () => {
     localStorage.removeItem('auth_token');
@@ -45,10 +38,13 @@ function Navbar() {
   };
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-      isScrolled ? 'bg-transparent' : 'bg-gray-800/80 backdrop-blur-sm'
-    }`}>
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled ? 'bg-gray-900/80 backdrop-blur-md' : 'bg-gray-800/90 backdrop-blur-sm'
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+        {/* Logo */}
         <div className="flex items-center space-x-3">
           <img src={logo} alt="Logo" className="w-36 h-auto object-contain" />
         </div>
@@ -89,7 +85,7 @@ function Navbar() {
         <div className="sm:hidden">
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="text-white hover:text-pink-200 transition-colors"
+            className="text-white hover:text-pink-200 transition-colors text-2xl"
           >
             {mobileOpen ? '✕' : '☰'}
           </button>
@@ -98,8 +94,8 @@ function Navbar() {
 
       {/* Mobile Menu */}
       <div
-        className={`fixed top-[65px] left-0 right-0 bg-gray-800 transform transition-transform duration-300 sm:hidden ${
-          mobileOpen ? 'translate-y-0' : '-translate-y-full'
+        className={`absolute top-full left-0 right-0 bg-gray-900/95 backdrop-blur-md transition-all duration-300 sm:hidden ${
+          mobileOpen ? 'translate-y-0 opacity-100 visible' : '-translate-y-5 opacity-0 invisible'
         }`}
       >
         <div className="px-4 py-6 space-y-4">
@@ -140,7 +136,6 @@ function Navbar() {
             Trophies
           </NavLink>
 
-          {/* Login/Logout Button */}
           {isAuthenticated ? (
             <button
               onClick={handleLogout}
