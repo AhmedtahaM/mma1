@@ -17,17 +17,47 @@ const Home = () => {
     return () => clearInterval(timer);
   }, []);
 
-  const competitions = [
-    { title: "MMA Championship", description: "Join our upcoming championship", date: "Dec 2023" },
-    { title: "Boxing Tournament", description: "Professional boxing event", date: "Jan 2024" },
-    { title: "Kickboxing Match", description: "Elite kickboxing competition", date: "Feb 2024" },
-  ];
+ const competitions = [
+  { 
+    title: "National Robotics Championship", 
+    description: "Compete with top teams in innovation and robot design.", 
+    date: "Dec 2025" 
+  },
+  { 
+    title: "RoboSumo Challenge", 
+    description: "Battle it out in our exciting autonomous sumo robot contest.", 
+    date: "Jan 2026" 
+  },
+  { 
+    title: "Line Follower Grand Prix", 
+    description: "Test your robot’s speed and precision on our advanced track.", 
+    date: "Feb 2026" 
+  },
+];
 
-  const courses = [
-    { title: "MMA Basics", description: "Learn fundamental MMA techniques", price: "$99" },
-    { title: "Advanced Boxing", description: "Professional boxing training", price: "$149" },
-    { title: "Self Defense", description: "Essential self-defense skills", price: "$79" },
-  ];
+const courses = [
+  { 
+    title: "Robotics Fundamentals", 
+    description: "Learn the basics of sensors, motors, and robot control systems.", 
+    price: "$99" 
+  },
+  { 
+    title: "Arduino & Electronics", 
+    description: "Master microcontrollers, wiring, and programming robots from scratch.", 
+    price: "$129" 
+  },
+  { 
+    title: "LEGO Mindstorms Programming", 
+    description: "Design and code EV3 robots for real-world problem-solving.", 
+    price: "$89" 
+  },
+  { 
+    title: "AI & Vision for Robotics", 
+    description: "Integrate AI and computer vision into your robot projects.", 
+    price: "$149" 
+  },
+];
+
 
   return (
     <main className="pt-20 w-full min-h-screen flex flex-col">
@@ -66,7 +96,7 @@ Where imagination builds the future.</p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
             {competitions.map((comp, index) => (
               <div key={index} className="bg-white rounded-lg shadow-lg p-6">
-                <h3 className="text-xl font-bold mb-2">{comp.title}</h3>
+                <h3 className="text-xl text-black font-bold mb-2">{comp.title}</h3>
                 <p className="text-gray-600 mb-4">{comp.description}</p>
                 <p className="text-sm text-gray-500">{comp.date}</p>
               </div>
@@ -82,7 +112,7 @@ Where imagination builds the future.</p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
             {courses.map((course, index) => (
               <div key={index} className="bg-white rounded-lg shadow-lg p-6">
-                <h3 className="text-xl font-bold mb-2">{course.title}</h3>
+                <h3 className="text-xl text-black font-bold mb-2">{course.title}</h3>
                 <p className="text-gray-600 mb-4">{course.description}</p>
                 <p className="text-lg font-semibold">{course.price}</p>
               </div>
