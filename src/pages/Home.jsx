@@ -124,11 +124,10 @@ Where imagination builds the future.</p>
       {/* About Us Section */}
       <section id="about" className="w-full py-16 bg-gray-100">
         <div className="w-full px-4">
-          <h2 className="text-3xl font-bold text-center mb-8">About Us</h2>
+          <h2 className="text-3xl font-bold text-black text-center mb-8">About Us</h2>
           <div className="max-w-3xl mx-auto text-center">
             <p className="text-lg text-gray-700">
-              Your about us content goes here. Describe your organization's mission,
-              values, and what makes you unique.
+              a leading educational hub dedicated to inspiring the next generation of innovators. We specialize in teaching robotics, programming, and artificial intelligence through hands-on projects and real-world challenges. Our courses are designed for students of all ages — from beginners exploring the basics of robotics to advanced learners competing in national and international competitions. At MechMinds, we believe in learning by doing, creativity through technology, and building the future one robot at a time.
             </p>
           </div>
         </div>
